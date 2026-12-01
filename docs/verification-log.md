@@ -79,3 +79,21 @@ Claimed: The tutor_test file will now pass and work as intended, with functional
 Verified: The tutor_test file passes and works as intended, with functionality that proves our current app design runs as intended
 
 Not Verified: the updated ci.yml file may not work as intended for any new files we add. Due to the nature of the request, it was updated to ensure the tutor_test file could be run
+
+##
+
+Requested: ChatGPT 6 Luna, to make HTML code that will house the front page of our project and that's it's able to read our our already existing python code, to show a place to type a subject, day, and time. 
+
+Generated: 1 HTML file, and 2 edited files
+
+Claimed to be able to read our python code and return json responses depending on the inputs.
+
+Verified: The home-page route / returns HTTP 200 and includes the tutor search form’s subject, day, and time fields.
+A search for Mathematics on Monday at 4:00 PM returns Ana in the expected JSON format.
+An empty subject returns HTTP 400 with the JSON error "Enter a subject".
+A search with no matching tutor returns a JSON message and an empty tutor list.
+
+Not Verified: That a browser runs the form’s JavaScript and displays search results correctly. The home-page test checks the HTML fields, but it doesn’t submit the form in a browser.
+That missing day and missing time return the right errors. The app has checks for them, but the current tests don’t cover those cases.
+That matching works for every subject, day, and time combination; the tests use only a few examples and the sample tutor list.
+Profiles, reviews, login, real tutor data, or other future features. They aren’t implemented in these files.
