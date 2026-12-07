@@ -20,6 +20,8 @@ reviews about the tutors they have worked with, and other users will be allowed 
 - tutor booking
 
 ## Running:
+These instructions are for a CodeSpace in the repoository.  
+
 To run the website first download the requirements with: pip install -r ../requirements.txt
 
 then change directory to the code folder with command: cd code
