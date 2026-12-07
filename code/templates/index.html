@@ -12,11 +12,15 @@
       padding: 0 1rem;
       color: #202124;
     }
-    form { display: grid; gap: 0.75rem; }
+    form, section { display: grid; gap: 0.75rem; }
+    section { margin-top: 2rem; border-top: 1px solid #dadce0; padding-top: 1.5rem; }
     label { font-weight: 600; }
     input, select, button { font: inherit; padding: 0.6rem; }
     button { cursor: pointer; }
     #message { min-height: 1.5rem; }
+    .status { min-height: 1.5rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -26,28 +30,127 @@
 
     <form id="tutor-search-form">
       <label for="subject">Subject</label>
-      <input id="subject" name="subject" type="text" required>
+      <select id="subject" name="subject" required>
+        <option value="">Select a subject</option>
+        {% for subject in subjects %}
+        <option value="{{ subject }}">{{ subject }}</option>
+        {% endfor %}
+      </select>
 
       <label for="day">Day</label>
       <select id="day" name="day" required>
         <option value="">Select a day</option>
-        <option>Monday</option>
-        <option>Tuesday</option>
-        <option>Wednesday</option>
-        <option>Thursday</option>
-        <option>Friday</option>
-        <option>Saturday</option>
-        <option>Sunday</option>
+        {% for day in days %}
+        <option value="{{ day }}">{{ day }}</option>
+        {% endfor %}
       </select>
 
       <label for="time">Time</label>
-      <input id="time" name="time" type="text" placeholder="4:00 PM" required>
+      <select id="time" name="time" required>
+        <option value="">Select a time</option>
+        <option>8:00 AM</option>
+        <option>10:00 AM</option>
+        <option>12:00 PM</option>
+        <option>2:00 PM</option>
+        <option>4:00 PM</option>
+        <option>6:00 PM</option>
+      </select>
 
       <button type="submit">Find Tutor</button>
     </form>
 
     <p id="message" role="status" aria-live="polite"></p>
     <ul id="results" aria-label="Matching tutors"></ul>
+
+    <section>
+      <h2>Create a Profile</h2>
+      <form id="profile-form">
+        <label for="profile-role">Profile type</label>
+        <select id="profile-role" name="role" required>
+          <option value="">Select a profile type</option>
+          <option value="student">Student</option>
+          <option value="guardian">Guardian</option>
+          <option value="tutor">Tutor</option>
+        </select>
+
+        <div class="grid">
+          <div>
+            <label for="profile-name">Name</label>
+            <input id="profile-name" name="name" required>
+          </div>
+          <div id="username-field">
+            <label for="profile-username">Username / Student ID</label>
+            <input id="profile-username" name="username">
+          </div>
+        </div>
+
+        <div id="tutor-fields" hidden>
+          <label for="profile-experience">Experience (1-10)</label>
+          <input id="profile-experience" name="experience" type="number" min="1" max="10">
+          <label for="profile-price">Price per session ($15-$100)</label>
+          <input id="profile-price" name="price" type="number" min="15" max="100">
+        </div>
+
+        <div id="guardian-fields" hidden>
+          <label for="guardian-student-id">Student ID</label>
+          <input id="guardian-student-id" name="student_id">
+        </div>
+
+        <label for="profile-subject">Subject</label>
+        <select id="profile-subject" name="subjects">
+          <option value="">Select a subject</option>
+          {% for subject in subjects %}
+          <option value="{{ subject }}">{{ subject }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="profile-time">Time availability</label>
+        <input id="profile-time" name="time_availability" type="time" min="08:00" max="17:00">
+
+        <div id="student-details" hidden>
+          <label for="grade-level">Grade level (6-12)</label>
+          <input id="grade-level" name="grade_level" type="number" min="6" max="12">
+          <label for="academic-goals">Academic goals</label>
+          <input id="academic-goals" name="academic_goals">
+        </div>
+
+        <button type="submit">Create Profile</button>
+      </form>
+      <p class="status" id="profile-status" role="status"></p>
+    </section>
+
+    <section>
+      <h2>Create a Tutor Session</h2>
+      <form id="session-form">
+        <label for="session-tutor">Tutor username</label>
+        <input id="session-tutor" name="tutor_username" required>
+
+        <label for="session-subject">Subject</label>
+        <select id="session-subject" name="subject" required>
+          <option value="">Select a subject</option>
+          {% for subject in subjects %}
+          <option value="{{ subject }}">{{ subject }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="session-day">Day</label>
+        <select id="session-day" name="day" required>
+          <option value="">Select a day</option>
+          {% for day in days %}
+          <option value="{{ day }}">{{ day }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="session-date">Date</label>
+        <input id="session-date" name="date" type="date" required>
+        <label for="session-time">Time</label>
+        <input id="session-time" name="time" type="time" required>
+        <label for="session-price">Price ($15-$100)</label>
+        <input id="session-price" name="price" type="number" min="15" max="100" required>
+        <button type="submit">Create Session</button>
+      </form>
+      <p class="status" id="session-status" role="status"></p>
+    </section>
   </main>
 
   <script>
@@ -85,6 +188,46 @@
       } catch (error) {
         message.textContent = "Could not contact the tutor search service.";
       }
+    });
+
+    async function submitForm(form, statusElement) {
+      statusElement.textContent = "Saving...";
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      const response = await fetch(form.dataset.endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      statusElement.textContent = result.error || result.message;
+      if (response.ok) form.reset();
+    }
+
+    const profileForm = document.getElementById("profile-form");
+    profileForm.dataset.endpoint = "/profiles";
+    document.getElementById("profile-role").addEventListener("change", (event) => {
+      const role = event.target.value;
+      document.getElementById("student-details").hidden = role !== "student";
+      document.getElementById("tutor-fields").hidden = role !== "tutor";
+      document.getElementById("guardian-fields").hidden = role !== "guardian";
+
+      const usernameField = document.getElementById("profile-username");
+      usernameField.name = role === "student" ? "student_id" : "username";
+      usernameField.required = role !== "";
+      document.querySelector('label[for="profile-username"]').textContent =
+        role === "student" ? "Student ID" : "Username";
+    });
+    profileForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await submitForm(profileForm, document.getElementById("profile-status"));
+    });
+
+    const sessionForm = document.getElementById("session-form");
+    sessionForm.dataset.endpoint = "/sessions";
+    sessionForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await submitForm(sessionForm, document.getElementById("session-status"));
     });
   </script>
 </body>

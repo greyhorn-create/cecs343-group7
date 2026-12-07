@@ -97,3 +97,19 @@ Not Verified: That a browser runs the form’s JavaScript and displays search re
 That missing day and missing time return the right errors. The app has checks for them, but the current tests don’t cover those cases.
 That matching works for every subject, day, and time combination; the tests use only a few examples and the sample tutor list.
 Profiles, reviews, login, real tutor data, or other future features. They aren’t implemented in these files.
+
+##
+
+Requested: Copilot: To make the main app be able to read the rest of the added functions and be able to reflect that on the website, and too change the website menu system to a drop down menu.
+
+Generated: 3 file changes
+
+Claimed: Added all the features into the main app.py file and our index.html file, and stores the profile information, as well as allows tutors to create sessions that will pop up if a user tries to search for it. 
+
+Verified: The profiles are stored within the database of the website and shows the sessions made by tutors that have a profile made. Sessions made by non-tutors aren't allowed. Student profiles can also be created and be stored, and also that guardian profiles are created and stored. 
+
+Not Verified: Whether an ID or username belongs to the person entering it, or whether the person is actually a student, guardian, or tutor.
+A student ID’s length or format—only that it’s nonblank and unused.
+That submitted subjects are from the dropdown, or that a tutor actually teaches that subject.
+That a session date is in the future or within a particular year. The day field on the session form is not used; the app derives the day from the date.
+That profile availability is a valid time on the server; the browser’s time input provides the main constraint.
