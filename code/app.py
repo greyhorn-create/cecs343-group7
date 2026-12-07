@@ -1,8 +1,11 @@
 from flask import Flask, jsonify, request, render_template
-
+from profile_routes import initialize_profiles
 from tutor_matching import match_tutors
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "replace-this-with-a-secret-value"
+
+initialize_profiles(app)
 
 # Sample tutor records make this slice usable without a database.
 TUTORS = [
