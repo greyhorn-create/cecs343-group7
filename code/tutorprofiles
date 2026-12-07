@@ -1,0 +1,61 @@
+import check_input
+import personalinfo
+
+tutors= {}
+
+def create_tutor_profile():
+    while True:
+        tutor_username = input("Create a username: ").strip().lower()
+
+        if tutor_username not in tutors:
+            break
+
+        print("That username is already taken. Please choose another.")
+
+
+    '''this is a generalization in the session file it asks the same but it is session specific, so a tutor
+    may charge more depending on the subject'''
+
+    tutor_profile= {
+        "name": input("Enter your name: ").lower(),
+        "subjects": input("what subjects do you wish to tutor?: "),
+        "experience": check_input.get_int_range("Describe your tutoring experience 1-10: ",1,10),
+        "price": check_input.get_int_range("What is your price per session: ",15,100),
+        "time availability": personalinfo.get_available_time()
+    }
+
+    tutors[tutor_username] = tutor_profile
+    print("/n Your profile data is stored.")
+
+    return tutor_username
+
+
+#same as student but uses username instead of id
+def view_tutor_profile(signed_in_tutor_username, profile_owner_username):
+
+    if signed_in_tutor_username != profile_owner_username:
+        print("Profile unavailable.")
+        return
+
+    if profile_owner_username not in tutors:
+        print("Profile unavailable.")
+        return
+
+    tutor_profile = tutors[profile_owner_username]
+
+    print("\nYour tutor profile data is stored.")
+    print("\nTutor profile:")
+
+    for field, answer in tutor_profile.items():
+        if field == "time availability":
+            continue
+
+        if answer:
+            print(f"{field.title()}: {answer}")
+        else:
+            print(f"{field.title()}: Not provided")
+
+    print(
+        f"Time Availability: "
+        f"{tutor_profile['time availability'].strftime('%H:%M')}"
+    )
