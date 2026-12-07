@@ -113,3 +113,16 @@ A student ID’s length or format—only that it’s nonblank and unused.
 That submitted subjects are from the dropdown, or that a tutor actually teaches that subject.
 That a session date is in the future or within a particular year. The day field on the session form is not used; the app derives the day from the date.
 That profile availability is a valid time on the server; the browser’s time input provides the main constraint.
+
+##
+##
+Requested: ChatGPT Luna to help me understand the datetime function to create input validation functions regarding time and date and the way it should be accepted from the user and the way I wanted it to be displayed, along with validation for usernames for users.
+
+Generated: loops for date and time functions and for the name validation 
+
+Claimed: time and date are going to be accepted correctly and the loops will reject and invalid input while instructing the user how to do it the accepted way 
+
+Verified: I checked that the input validation loops reject invalid entries and accept valid ones, and that the date and time functions return and print the expected values for the inputs I tried.
+
+Not verified: I did not test every possible input or edge case, so I can’t confirm that the functions handle all situations correctly.
+
