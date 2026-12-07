@@ -20,7 +20,15 @@ reviews about the tutors they have worked with, and other users will be allowed 
 - tutor booking
 
 ## Running:
-There is no runnable code yet
+These instructions are for a CodeSpace in the repoository.  
+
+To run the website first download the requirements with: pip install -r ../requirements.txt
+
+then change directory to the code folder with command: cd code
+
+then run the code with the command: python app.py
+
+you should then get a notification to open a new tab if not open the website with the url: http://127.0.0.1:5000
 
 ## Licensing:
 MIT License: "We must include the original copyright notice and permission notice in all copes of the software"
